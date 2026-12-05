@@ -20,19 +20,6 @@ ShopShare is a small file portal for a computer shop's local network. It uses Py
 
 3. Use `https://shopshare.local:8443` or `https://<server-LAN-IP>:8443`. The hostname must resolve to the server on the client (for example, through local DNS or a hosts-file entry). `http://shopshare.local:8080` redirects to HTTPS.
 
-Because the certificate is self-signed, browsers show a trust warning until the certificate is manually trusted. Keep the app on the shop LAN; Flask's built-in server is intended for this small local deployment, not public internet hosting.
-
-## Default logins
-
-On the first run with an empty users table, ShopShare creates:
-
-| Username | Password | Role |
-|---|---|---|
-| `admin` | `ChangeMe123!` | Admin |
-| `staff1` | `ChangeMe123!` | Staff |
-| `guest1` | `ChangeMe123!` | Guest |
-
-Change these passwords immediately. Each account is locked for five minutes after five failed login attempts.
 
 ## Folder layout
 
