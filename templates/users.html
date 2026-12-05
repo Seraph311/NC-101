@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Users - ShopShare{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1>User management</h1>
+    </div>
+  </div>
+
+  <section class="folder-tabs">
+    <a href="{{ url_for('index') }}">Files</a>
+    <a class="active" href="{{ url_for('users') }}">Users</a>
+    <a href="{{ url_for('audit_page') }}">Audit log</a>
+    <a href="{{ url_for('monitor') }}">Monitor</a>
+  </section>
+
+  <section class="create-panel">
+    <h2>Create user</h2>
+    <form method="post" class="compact-form">
+      <input type="hidden" name="action" value="create">
+      <label for="new-username">Username</label>
+      <input id="new-username" name="username" required>
+      <label for="new-password">Password</label>
+      <input id="new-password" name="password" type="password" minlength="8" required>
+      <label for="new-role">Role</label>
+      <select id="new-role" name="role">
+        <option value="guest">Guest</option>
+        <option value="staff">Staff</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button class="button primary" type="submit">Create</button>
+    </form>
+  </section>
+
+  <section class="file-list">
+    <table>
+      <thead><tr><th>Username</th><th>Role</th><th>Edit</th><th>Delete</th></tr></thead>
+      <tbody>
+        {% for user in users %}
+          <tr>
+            <td data-label="Username">{{ user.username }}</td>
+            <td data-label="Role">{{ user.role }}</td>
+            <td data-label="Edit">
+              <form method="post" class="inline-edit">
+                <input type="hidden" name="action" value="edit">
+                <input type="hidden" name="user_id" value="{{ user.id }}">
+                <select name="role" aria-label="Role for {{ user.username }}">
+                  <option value="guest" {{ 'selected' if user.role == 'guest' }}>Guest</option>
+                  <option value="staff" {{ 'selected' if user.role == 'staff' }}>Staff</option>
+                  <option value="admin" {{ 'selected' if user.role == 'admin' }}>Admin</option>
+                </select>
+                <input name="password" type="password" minlength="8" placeholder="New password (optional)" aria-label="New password for {{ user.username }}">
+                <button class="button secondary" type="submit">Save</button>
+              </form>
+            </td>
+            <td data-label="Delete">
+              <form method="post" onsubmit="return confirm('Delete {{ user.username }}?');">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="user_id" value="{{ user.id }}">
+                <button class="button danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

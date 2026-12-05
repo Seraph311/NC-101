@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Monitor - ShopShare{% endblock %}
+{% block extra_head %}<meta http-equiv="refresh" content="10">{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1>System monitor</h1>
+    </div>
+  </div>
+
+  <section class="folder-tabs">
+    <a href="{{ url_for('index') }}">Files</a>
+    <a href="{{ url_for('users') }}">Users</a>
+    <a href="{{ url_for('audit_page') }}">Audit log</a>
+    <a class="active" href="{{ url_for('monitor') }}">Monitor</a>
+  </section>
+
+  <section class="monitor-statuses" aria-label="Service status">
+    {% for service in statuses %}
+      <article class="monitor-status">
+        <div>
+          <h2>{{ service.name }}</h2>
+          <p>{{ service.host }}:{{ service.port }}</p>
+        </div>
+        <span class="status-pill {{ service.status }}">
+          {% if service.status == "up" %}Online{% elif service.status == "down" %}Offline{% else %}Unknown{% endif %}
+        </span>
+        <p class="uptime">{{ "%.1f"|format(service.uptime) }}% <span>uptime, last 24 hours</span></p>
+      </article>
+    {% endfor %}
+  </section>
+
+  <section class="monitor-storage">
+    <div>
+      <p class="eyebrow">Storage folder</p>
+      <h2>{{ storage_size }}</h2>
+      <p>Current files stored under ShopShare storage</p>
+    </div>
+    <div class="folder-counts">
+      {% for folder, count in folder_counts.items() %}
+        <div><span>{{ folder|capitalize }}</span><strong>{{ count }} files</strong></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="file-list monitor-checks">
+    <h2>Latest checks</h2>
+    {% if checks %}
+      <table>
+        <thead><tr><th>Time (UTC)</th><th>Target</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for check in checks %}
+            <tr>
+              <td data-label="Time">{{ check.timestamp }}</td>
+              <td data-label="Target">{{ check.target }}</td>
+              <td data-label="Status"><span class="status-pill {{ check.status }}">{{ check.status|capitalize }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state"><p>No checks have been recorded yet.</p></div>
+    {% endif %}
+  </section>
+{% endblock %}

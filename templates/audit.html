@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Audit log - ShopShare{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1>Audit log</h1>
+    </div>
+  </div>
+
+  <section class="folder-tabs">
+    <a href="{{ url_for('index') }}">Files</a>
+    <a href="{{ url_for('users') }}">Users</a>
+    <a class="active" href="{{ url_for('audit_page') }}">Audit log</a>
+    <a href="{{ url_for('monitor') }}">Monitor</a>
+  </section>
+
+  <section class="file-list">
+    {% if entries %}
+      <table>
+        <thead><tr><th>Time (UTC)</th><th>User</th><th>Action</th><th>Detail</th><th>IP</th></tr></thead>
+        <tbody>
+          {% for entry in entries %}
+            <tr>
+              <td data-label="Time">{{ entry.timestamp }}</td>
+              <td data-label="User">{{ entry.username }}</td>
+              <td data-label="Action"><span class="action-badge">{{ entry.action }}</span></td>
+              <td data-label="Detail">{{ entry.detail }}</td>
+              <td data-label="IP">{{ entry.ip }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state"><h2>No audit events</h2></div>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% block extra_head %}{% endblock %}
+    <title>{% block title %}ShopShare{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    {% if session.get('user_id') %}
+      <header class="topbar">
+        <a class="brand" href="{{ url_for('index') }}">ShopShare</a>
+        <nav aria-label="Main navigation">
+          <a href="{{ url_for('index') }}">Files</a>
+        </nav>
+        {% set user = current_user() %}
+        <div class="account-actions">
+          <span class="account-name">{{ user.username }} · {{ user.role }}</span>
+          <form method="post" action="{{ url_for('logout') }}">
+            <button class="button secondary" type="submit">Log out</button>
+          </form>
+        </div>
+      </header>
+    {% endif %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="messages" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <main class="{% block main_class %}page{% endblock %}">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

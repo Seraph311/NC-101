@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} - ShopShare{% endblock %}
+{% block content %}
+  <section class="empty-state error-page">
+    <p class="eyebrow">Error {{ code }}</p>
+    <h1>{{ message }}</h1>
+    <a class="button secondary" href="{{ url_for('index') }}">Return to files</a>
+  </section>
+{% endblock %}

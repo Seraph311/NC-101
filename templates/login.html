@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Sign in - ShopShare{% endblock %}
+{% block main_class %}login-page{% endblock %}
+{% block content %}
+  <section class="login-panel" aria-labelledby="login-title">
+    <div class="login-heading">
+      <p class="eyebrow">Local file portal</p>
+      <h1 id="login-title">ShopShare</h1>
+    </div>
+    <form method="post" class="login-form">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required autofocus>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+      <button class="button primary" type="submit">Sign in</button>
+    </form>
+  </section>
+{% endblock %}

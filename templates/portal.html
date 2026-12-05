@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ folder|capitalize }} - ShopShare{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">File portal</p>
+      <h1>{{ folder|capitalize }} files</h1>
+    </div>
+  </div>
+
+  <section class="folder-tabs" aria-label="Accessible folders">
+    {% set role = current_user().role %}
+    {% if role in ['admin', 'staff', 'guest'] %}
+      {% if role == 'admin' %}
+        <a class="{{ 'active' if folder == 'admin' }}" href="{{ url_for('browse', folder='admin') }}">Admin</a>
+      {% endif %}
+      {% if role in ['admin', 'staff'] %}
+        <a class="{{ 'active' if folder == 'staff' }}" href="{{ url_for('browse', folder='staff') }}">Staff</a>
+      {% endif %}
+      <a class="{{ 'active' if folder == 'public' }}" href="{{ url_for('browse', folder='public') }}">Public</a>
+    {% endif %}
+    {% if role == 'admin' %}
+      <a href="{{ url_for('users') }}">Users</a>
+      <a href="{{ url_for('audit_page') }}">Audit log</a>
+      <a href="{{ url_for('monitor') }}">Monitor</a>
+    {% endif %}
+  </section>
+
+  <section class="upload-bar" aria-label="Upload file">
+    <form method="post" action="{{ url_for('upload', folder=folder) }}" enctype="multipart/form-data">
+      <label for="file">Upload to {{ folder }}</label>
+      <input id="file" name="file" type="file" required>
+      <button class="button primary" type="submit">Upload</button>
+    </form>
+  </section>
+
+  <section class="file-list" aria-label="{{ folder }} files">
+    {% if files %}
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Size</th><th><span class="sr-only">Actions</span></th></tr>
+        </thead>
+        <tbody>
+          {% for file in files %}
+            <tr>
+              <td data-label="Name">{{ file.name }}</td>
+              <td data-label="Size">{{ (file.size / 1024)|round(1) }} KB</td>
+              <td class="row-actions">
+                <a class="button secondary" href="{{ url_for('download', folder=folder, filename=file.name) }}">Download</a>
+                <form method="post" action="{{ url_for('delete', folder=folder, filename=file.name) }}" onsubmit="return confirm('Delete {{ file.name }}?');">
+                  <button class="button danger" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state">
+        <h2>No files yet</h2>
+        <p>Choose a file above to add the first item to this folder.</p>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}
